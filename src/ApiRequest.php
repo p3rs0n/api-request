@@ -3,7 +3,7 @@
 namespace p3rs0n\ApiRequest;
 
 use Closure;
-use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Exception\ResponseException;
 use GuzzleHttp\Psr7\Response;
 use p3rs0n\ApiRequest\Enums\MethodEnum;
 use p3rs0n\ApiRequest\Exceptions\RequestValidationFailedException;
@@ -48,7 +48,7 @@ abstract class ApiRequest
             $this->logSuccess($response);
         } catch (Throwable $e) {
             $response = null;
-            if ($e instanceof RequestException && $e->hasResponse()) {
+            if ($e instanceof ResponseException) {
                 $response = $e->getResponse();
             }
             $this->logError($response, $e);
